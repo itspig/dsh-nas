@@ -18,15 +18,19 @@ ENV DEBIAN_FRONTEND=noninteractive \
     DSH_PROFILE=web \
     PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
+# 第三方 Python 依赖全部走 Debian 官方包，而不是 pip：
+#   python3-jieba        kb 分词/检索核心（0.42.1-5）
+#   python3-docx         gen_*docx.py 文档生成
+#   python3-cryptography ctyun_auth.py
+# 走 apt 的原因：系统 pip 对 jieba 的旧式 setup.py 会 metadata-generation 失败，
+# 且 apt 包可复现、无构建期联网。playwright 有意不装——仅 CDP 脚本用，跑在云电脑侧。
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      python3 python3-pip python3-venv \
+      python3 python3-venv \
+      python3-jieba python3-docx python3-cryptography \
       git curl ca-certificates procps \
       supervisor \
       build-essential \
  && rm -rf /var/lib/apt/lists/*
-
-# jieba：知识库分词/检索的核心依赖。trixie 启用了 PEP668，需显式绕过
-RUN pip3 install --no-cache-dir --break-system-packages jieba
 
 # dsh 跟随上游 latest；CI 会解析出确切版本号并通过该参数注入，便于复现
 ARG DSH_VERSION=latest

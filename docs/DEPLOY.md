@@ -20,7 +20,10 @@ NAS 的短板是性能（RK3568，4×A55 @2.0GHz，3.8G 内存），因此把重
 | 工具 | 上游用法 | 本镜像 | 依据 |
 |---|---|---|---|
 | python3 | 42 个脚本 | ✅ 装 | 知识库 `kb_*.py` 全家 |
-| jieba | 3 个（检索/索引/归档） | ✅ pip 装 | 分词与倒排索引核心 |
+| **jieba** | 3 个（检索/索引/归档） | ✅ apt `python3-jieba` | 分词与倒排索引核心 |
+| **python-docx** | 4 个公文/文档生成脚本 | ✅ apt `python3-docx` | 本地出交付物时用 |
+| **cryptography** | 仅 `ctyun_auth.py` | ✅ apt `python3-cryptography` | 与 CTYun 认证相关，体积小即装 |
+| **playwright** | 仅 2 个 CDP 抽取脚本 | ❌ 不装 | 跑在云电脑侧，NAS 不涉及 |
 | node24 | dsh 本体 + 5 个脚本 | ✅ 基座自带 | dsh 要求 node ≥24.9 |
 | git | 3 个（备份/密钥校验） | ✅ 装 | 推送私有仓库 |
 | build-essential | 原生模块（ssh2 / cpu-features） | ✅ 装 | 保证 `pnpm install` 可编译 |
@@ -29,6 +32,10 @@ NAS 的短板是性能（RK3568，4×A55 @2.0GHz，3.8G 内存），因此把重
 | **rclone** | 仅 `kb_backup_nas.sh` | ❌ 不装 | NAS 即主本，该脚本语义自我指涉，退役 |
 | **yt-dlp / ffmpeg** | 3 个（视频/ASR） | ❌ 不装 | 视频与 ASR 全部远端执行 |
 | **jq** | 仅 `weekly-update.sh` | ❌ 不装 | 该脚本是云端主机维护脚本，留在云端 |
+
+> **为什么 Python 依赖走 apt 而非 pip**：基础镜像的系统 pip 对 jieba 的旧式
+> `setup.py` 会报 `metadata-generation-failed`（实测构建失败）；改为 Debian 官方包后
+> 构建可复现、无需构建期联网。`python3-jieba` 在 trixie 中的版本是 0.42.1-5。
 
 ### magpie 为什么用官方镜像
 
