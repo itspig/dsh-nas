@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: '强制重建（忽略版本是否已存在）'
+        description: 'Force rebuild even if the version image exists'
         type: boolean
         default: false
 
