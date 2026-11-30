@@ -1,0 +1,7 @@
+{
+  "name": "dsh-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local reverse proxy for dsh-web (launch-token exchange, loopback sanitization, JS/HTML shims)",
+  "main": "index.js"
+}
